@@ -53,6 +53,23 @@ details summary{cursor:pointer;font-weight:600;list-style:none}details summary::
 .hero h1{font-size:clamp(2rem,5vw,3.3rem);max-width:16ch}.hero p{max-width:52ch;opacity:.92}
 .btn{display:inline-block;padding:.65em 1.2em;border-radius:99px;background:#e0a526;color:#12324a;font-weight:700;text-decoration:none;margin:4px 8px 0 0}.btn.alt{background:transparent;color:#fff;border:2px solid #fff}
 .sv img{width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:8px;margin-bottom:8px}
+
+.public-shell{min-height:100vh;background:var(--bg)}
+.public-nav{max-width:1180px;margin:auto;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.public-brand{font-size:1.55rem;font-weight:800;color:var(--ink);text-decoration:none}.public-brand i{color:var(--sea);font-style:normal}
+.public-nav-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.public-nav-actions button,.public-nav-actions a{font-weight:700;text-decoration:none}
+.public-hero{max-width:1180px;margin:24px auto 44px;padding:64px 34px;border-radius:26px;background:linear-gradient(125deg,#102f46,#1f7a8c);color:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1.4fr .8fr;gap:30px;align-items:center}
+.public-hero:after{content:"";position:absolute;width:360px;height:360px;border:42px solid rgba(255,255,255,.1);border-radius:50%;right:-80px;bottom:-190px}
+.public-hero h1{font-size:clamp(2.4rem,6vw,4.5rem);max-width:12ch;margin-bottom:18px}.public-hero p{font-size:1.08rem;max-width:58ch;color:#e7f2f5}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-actions button{padding:13px 22px;border-radius:999px;font-weight:800;border:2px solid #e0a526;background:#e0a526;color:#12324a}.hero-actions button.alt{background:transparent;border-color:#fff;color:#fff}
+.hero-mark{justify-self:center;width:min(250px,70%);aspect-ratio:1;border:2px solid rgba(255,255,255,.55);border-radius:38% 62% 58% 42%;display:grid;place-items:center;font-size:4.5rem;font-weight:800;color:#fff;transform:rotate(-8deg)}
+.public-section{max-width:1180px;margin:0 auto 46px;padding:0 26px}.public-section h2{font-size:2rem;margin-bottom:10px}.public-section-intro{color:var(--mute);max-width:650px;margin-bottom:22px}
+.public-features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.public-feature{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px}.public-feature .symbol{font-size:1.7rem;margin-bottom:12px}.public-feature p{color:var(--mute);margin-bottom:0}
+.public-cta{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.auth-wrap{max-width:520px;margin:35px auto;padding:0 20px}.auth-card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 14px 40px rgba(18,50,74,.08)}.auth-tabs{display:flex;gap:8px;margin-bottom:22px}.auth-tabs button{flex:1;padding:11px}.auth-tabs button.active{background:var(--btn);color:#fff;border-color:var(--btn)}.auth-form label{display:block;font-size:.9rem;color:var(--mute);margin:13px 0}.auth-form input{margin-top:5px}.auth-form .p{width:100%;padding:12px}.auth-msg{min-height:24px;color:var(--mute);font-size:.92rem}.public-footer{text-align:center;color:var(--mute);padding:28px 20px;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:760px){.public-hero{margin:10px 14px 35px;padding:38px 24px;grid-template-columns:1fr}.hero-mark{display:none}.public-features{grid-template-columns:1fr}.public-nav{padding:18px}.public-section{padding:0 18px}}
+
 @media(max-width:720px){.app{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap;align-items:center}.logo{padding:0 10px 0 0}.who{margin:0;border:0;display:flex;gap:8px;align-items:center}.who button{margin:0;width:auto}main{padding:18px}h1{font-size:1.9rem}}
 </style>
 </head>
@@ -64,6 +81,7 @@ var SUPABASE_URL = "https://thdfrpachdhwstgazgld.supabase.co";
 var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_eXAmVNqhHYEYluUBafzSpg_UtYPX4KX";
 var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 var authMessage = "";
+var authMode = "signin";
 var PAGES={
  home:{t:"Home",roles:["visitor","staff","manager","admin"]},
  about:{t:"About",roles:["visitor","staff","manager","admin"]},
@@ -150,16 +168,41 @@ async function loadSignedInUser(user){
 }
 async function emailLogin(){
  var el=document.getElementById("em"),pw=document.getElementById("pw"),v=el.value.trim().toLowerCase(),password=pw.value;
- var msg=document.getElementById("login-message");
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){el.focus();return}
- if(!password){pw.focus();if(msg)msg.textContent="Enter your password.";return}
- var btn=document.getElementById("login-button");if(btn){btn.disabled=true;btn.textContent="Signing in…"}
+ var msg=document.getElementById("auth-feedback");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){if(msg)msg.textContent="Please enter a valid email address.";el.focus();return}
+ if(!password){if(msg)msg.textContent="Please enter your password.";pw.focus();return}
+ var btn=document.getElementById("signin-button");if(btn){btn.disabled=true;btn.textContent="Signing in…"}
  if(msg)msg.textContent="";
  var result=await supabaseClient.auth.signInWithPassword({email:v,password:password});
  if(result.error){if(msg)msg.textContent=result.error.message;if(btn){btn.disabled=false;btn.textContent="Sign in";}return}
- await loadSignedInUser(result.data.user);
- render();
+ await loadSignedInUser(result.data.user);render();
 }
+async function createAccount(){
+ var name=document.getElementById("signup-name").value.trim();
+ var v=document.getElementById("signup-email").value.trim().toLowerCase();
+ var password=document.getElementById("signup-password").value;
+ var msg=document.getElementById("auth-feedback");
+ if(!name){if(msg)msg.textContent="Please enter your name.";return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){if(msg)msg.textContent="Please enter a valid email address.";return}
+ if(password.length<8){if(msg)msg.textContent="Use a password with at least 8 characters.";return}
+ var btn=document.getElementById("signup-button");if(btn){btn.disabled=true;btn.textContent="Creating account…"}
+ if(msg)msg.textContent="";
+ var result=await supabaseClient.auth.signUp({email:v,password:password,options:{data:{full_name:name}}});
+ if(result.error){if(msg)msg.textContent=result.error.message;if(btn){btn.disabled=false;btn.textContent="Create account";}return}
+ if(result.data.user && result.data.session){
+   var existingProfile=await supabaseClient.from("profiles").select("id").eq("id",result.data.user.id).maybeSingle();
+   if(existingProfile.error){if(msg)msg.textContent="Account created, but we could not check its profile. Please contact the site administrator.";if(btn){btn.disabled=false;btn.textContent="Create account";}return}
+   if(!existingProfile.data){
+     var profile=await supabaseClient.from("profiles").insert({id:result.data.user.id,full_name:name,role:"visitor"});
+     if(profile.error){if(msg)msg.textContent="Account created, but its visitor profile could not be saved. Ask the administrator to enable visitor profile creation.";if(btn){btn.disabled=false;btn.textContent="Create account";}return}
+   }
+   await loadSignedInUser(result.data.user);render();return;
+ }
+ if(msg)msg.textContent="Account created! Check your email to confirm your account, then return here to sign in.";
+ if(btn){btn.disabled=false;btn.textContent="Create account";}
+}
+function chooseAuthMode(mode){authMode=mode;render();var panel=document.getElementById("account-access");if(panel)panel.scrollIntoView({behavior:"smooth",block:"center"});}
+function continueAsVisitor(){role="visitor";email="Guest visitor";authMessage="You are browsing as a visitor. Create an account or sign in for your personal access.";location.hash="home";render();}
 async function logout(){
  var result=await supabaseClient.auth.signOut();
  role=null;email="";authMessage="";location.hash="";
@@ -167,7 +210,16 @@ async function logout(){
  render();
 }
 function render(){
- if(!role){root.innerHTML='<div class="login"><h1>Dashmedica</h1><p class="muted">Sign in with the email and password for your Supabase account.</p><div class="card"><div class="row"><input id="em" type="email" autocomplete="username" placeholder="you@example.com" onkeydown="if(event.key===\'Enter\')document.getElementById(\'pw\').focus()"><input id="pw" type="password" autocomplete="current-password" placeholder="Password" onkeydown="if(event.key===\'Enter\')emailLogin()"><button id="login-button" class="p" onclick="emailLogin()">Sign in</button></div><p id="login-message" class="muted" role="status" aria-live="polite">'+esc(authMessage)+'</p></div><p><button onclick="toggleTheme()">Switch light or dark</button></p>'+FOOT+'</div>';return}
+ if(!role){
+  var authPanel='';
+  if(authMode==="signin"){
+   authPanel='<div class="auth-card"><div class="auth-tabs"><button class="active" type="button" onclick="chooseAuthMode(\'signin\')">Sign in</button><button type="button" onclick="chooseAuthMode(\'signup\')">Create account</button></div><h2>Welcome back</h2><p class="muted">Sign in to continue to your Dashmedica account.</p><form class="auth-form" onsubmit="event.preventDefault();emailLogin()"><label>Email<input id="em" type="email" autocomplete="email" placeholder="you@example.com" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" placeholder="Your password" required></label><button id="signin-button" class="p" type="submit">Sign in</button></form><p id="auth-feedback" class="auth-msg" role="status" aria-live="polite">'+esc(authMessage)+'</p><button type="button" onclick="continueAsVisitor()">Continue as visitor</button></div>';
+  }else{
+   authPanel='<div class="auth-card"><div class="auth-tabs"><button type="button" onclick="chooseAuthMode(\'signin\')">Sign in</button><button class="active" type="button" onclick="chooseAuthMode(\'signup\')">Create account</button></div><h2>Create your account</h2><p class="muted">Create a free account to access your Dashmedica profile.</p><form class="auth-form" onsubmit="event.preventDefault();createAccount()"><label>Full name<input id="signup-name" type="text" autocomplete="name" maxlength="120" placeholder="Your full name" required></label><label>Email<input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required></label><label>Password<input id="signup-password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label><button id="signup-button" class="p" type="submit">Create account</button></form><p id="auth-feedback" class="auth-msg" role="status" aria-live="polite">'+esc(authMessage)+'</p><button type="button" onclick="continueAsVisitor()">Continue as visitor</button></div>';
+  }
+  root.innerHTML='<div class="public-shell"><header class="public-nav"><a class="public-brand" href="#" onclick="authMode=\'signin\';return false">DASH <i>MEDICA</i></a><div class="public-nav-actions"><button onclick="chooseAuthMode(\'signin\')">Sign in</button><button class="p" onclick="chooseAuthMode(\'signup\')">Create account</button><button onclick="continueAsVisitor()">Visit as guest</button></div></header><section class="public-hero"><div><span class="tag">MEDICAL SERVICES & CERTIFICATION</span><h1>Care. Confidence. Compliance.</h1><p>Dashmedica helps divers, swimmers, offshore professionals and organizations access medical assessments, fitness certificates and clear support throughout the process.</p><div class="hero-actions"><button onclick="chooseAuthMode(\'signup\')">Create your account</button><button class="alt" onclick="chooseAuthMode(\'signin\')">Sign in</button></div></div><div class="hero-mark">DM+</div></section><section class="public-section"><h2>Welcome to Dashmedica</h2><p class="public-section-intro">A simple place to learn about our services, submit an application, and access the tools available to your account.</p><div class="public-features"><article class="public-feature"><div class="symbol">✚</div><h3>Medical assessments</h3><p>Explore assessment services for diving, swimming and offshore work.</p></article><article class="public-feature"><div class="symbol">▣</div><h3>Certificates</h3><p>Learn about certificate types and use the public verification service.</p></article><article class="public-feature"><div class="symbol">◎</div><h3>Clear account access</h3><p>Sign in to your account, create a new one, or browse as a visitor.</p></article></div></section><section class="public-section"><div class="public-cta"><div><h2>Ready to get started?</h2><p class="muted">Create an account or sign in. You can also continue as a visitor.</p></div><div class="hero-actions"><button onclick="chooseAuthMode(\'signup\')">Create account</button><button class="alt" style="background:var(--surf);color:var(--ink);border-color:var(--line)" onclick="continueAsVisitor()">Sign in as visitor</button></div></div></section><section class="auth-wrap" id="account-access">'+authPanel+'</section><footer class="public-footer">© '+new Date().getFullYear()+' Dashmedica · Medical services and certification</footer></div>';
+  return;
+ }
  var p=page();
  var links=Object.keys(PAGES).filter(can).map(function(k){return '<a href="#'+k+'" class="'+(k===p?"on":"")+'">'+PAGES[k].t+'</a>'}).join("");
  root.innerHTML='<div class="app"><nav><div class="logo">Dash<i>medica</i></div>'+links+'<div class="who">Signed in as <b>'+esc(email)+'</b> ('+role+')'+(authMessage?'<p role="status">'+esc(authMessage)+'</p>':'')+'<button onclick="toggleTheme()">Light or dark</button><button onclick="logout()">Sign out</button></div></nav><main>'+view(p)+FOOT+'</main></div>';
