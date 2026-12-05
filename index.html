@@ -1,245 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dashmedica</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashmedica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navbg:#12324a;--btn:#1f7a8c;--bg:#eef4f6;--surf:#fff;--ink:#12324a;--mute:#5b7384;--line:#d5e2e8;--sea:#1f7a8c;--sea2:#e0f0f3;--amb:#e0a526;--bad:#b3392f}
-:root[data-theme="dark"]{--bg:#0e1c26;--surf:#152a38;--ink:#e6f0f4;--mute:#92abb9;--line:#264356;--sea:#4fb3c6;--sea2:#173846;--bad:#ef7d72;--navbg:#0a141b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}h1,h2,h3{margin:0 0 .5em;line-height:1.15}h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800}h2{font-size:1.5rem}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--surf);padding:.58em .9em;border-radius:8px}button.p{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}button.d{color:var(--bad)}button:disabled{opacity:.55;cursor:wait}input,select,textarea{width:100%;padding:.62em .72em;border:1px solid var(--line);border-radius:8px;background:var(--surf)}label{display:block;font-size:.9rem;color:var(--mute)}label input,label select{margin-top:4px}.app{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}nav{background:var(--navbg);color:#e6f0f4;padding:20px 14px;display:flex;flex-direction:column;gap:5px}nav a{color:inherit;text-decoration:none;padding:.6em 10px;border-radius:8px;opacity:.88}nav a.on,nav a:hover{background:var(--btn);opacity:1}.logo{font-weight:800;font-size:1.5rem;padding:0 10px 14px}.logo i,.brand i{color:var(--amb);font-style:normal}.who{margin-top:auto;font-size:.85rem;padding:12px 8px;border-top:1px solid #ffffff40;overflow-wrap:anywhere}.who button{margin-top:8px;width:100%;background:transparent;color:inherit;border-color:#ffffff60}main{padding:28px;max-width:1200px;width:100%;overflow-x:hidden}.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}.stats .card,.grid .card{margin:0}.stats b{display:block;font-size:2rem}.stats span,.muted{color:var(--mute)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.row>*{flex:1 1 160px}.row>button{flex:0 0 auto}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:.65em .5em;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}.tag{display:inline-block;padding:.12em .65em;border-radius:99px;background:var(--sea2);color:var(--sea);font-size:.85rem}.hero{background:linear-gradient(135deg,#12324a,#1f7a8c);color:#fff;border-radius:18px;padding:42px 30px;margin-bottom:22px}.hero p{max-width:60ch}.btn{display:inline-block;padding:.65em 1.2em;border-radius:99px;background:#e0a526;color:#12324a;font-weight:700;text-decoration:none;margin:4px}.login{max-width:520px;margin:7vh auto;padding:0 18px}.auth-card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:24px}.auth-card label{margin:12px 0}.auth-card button.p{width:100%}.auth-msg{min-height:24px;color:var(--mute)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button.active{background:var(--btn);color:white}.ft{margin-top:30px;padding:18px 0;border-top:1px solid var(--line);color:var(--mute);text-align:center;font-size:.9rem}.notice{padding:12px 14px;border-radius:9px;background:var(--sea2);margin:12px 0}.danger{background:#b3392f18;color:var(--bad)}.small{font-size:.88rem}.hidden{display:none!important}.service{padding:15px;border:1px solid var(--line);border-radius:10px}.service img,.preview{max-width:150px;max-height:90px;object-fit:cover;border-radius:8px}.actions{display:flex;gap:7px;flex-wrap:wrap}.inline{display:inline-block;width:auto}.public-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px max(20px,calc((100% - 1120px)/2))}.brand{font-size:1.5rem;font-weight:800;text-decoration:none;color:var(--ink)}.public-content{max-width:1120px;margin:auto;padding:10px 22px}.public-hero{background:linear-gradient(125deg,#102f46,#1f7a8c);color:#fff;border-radius:24px;padding:55px 32px;margin:18px 0 32px}.public-hero h1{font-size:clamp(2.4rem,6vw,4.2rem);max-width:13ch}.public-hero p{max-width:60ch;color:#e7f2f5}.public-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.public-grid article{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px}.public-footer{text-align:center;color:var(--mute);padding:25px;border-top:1px solid var(--line);margin-top:35px}details summary{cursor:pointer;font-weight:700}textarea{min-height:90px}@media(max-width:760px){.app{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap;align-items:center}.logo{width:100%;padding-bottom:6px}.who{margin:0;width:100%;display:flex;gap:8px;align-items:center}.who button{width:auto;margin:0}main{padding:18px}.public-hero{padding:36px 22px}}
-</style>
-</head>
-<body><div id="root"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-"use strict";
-/* Dashmedica frontend. The publishable key is intended for browser use.
-   Never put a Supabase service_role key in this file. */
+:root{--navy:#123541;--teal:#207d83;--mint:#c9f2df;--green:#25a879;--bg:#f4f8f9;--white:#fff;--ink:#17313a;--muted:#71828a;--line:#e1eaed;--red:#b83c38;--gold:#d5a33a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px 'Bricolage Grotesque',sans-serif}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 14px;cursor:pointer;color:var(--ink)}button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}button.danger{color:var(--red)}button:disabled{opacity:.5;cursor:wait}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:#17313a}textarea{min-height:95px;resize:vertical}label{display:block;color:var(--muted);font-size:13px;margin:0 0 12px}label input,label select,label textarea{margin-top:5px}h1{font-size:30px;margin:0 0 7px}h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:0 0 9px}.muted{color:var(--muted)}.layout{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{background:var(--navy);color:white;padding:22px 15px;display:flex;flex-direction:column;gap:5px}.logo{font-size:23px;font-weight:800;padding:0 10px 20px}.logo span{color:var(--gold)}.nav{border:0;background:transparent;color:#dce9ec;text-align:left;width:100%;padding:11px 12px}.nav.active,.nav:hover{background:#ffffff20;color:#fff}.userbox{margin-top:auto;border-top:1px solid #ffffff30;padding:15px 8px;overflow-wrap:anywhere}.main{padding:30px;max-width:1400px;width:100%;overflow:hidden}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #17313a08}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px;margin:16px 0}.stat b{display:block;font-size:28px;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>*{flex:1 1 180px}.row button{flex:0 0 auto}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}td,th{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.pill{display:inline-block;border-radius:99px;padding:4px 9px;background:#e5f4ee;color:#16734f;font-size:12px}.alert{padding:12px 14px;background:#e8f4f5;border-radius:10px;margin:12px 0}.error{background:#fff0ef;color:var(--red)}.auth{max-width:470px;margin:8vh auto;padding:22px}.auth .card{padding:28px}.hero{background:linear-gradient(120deg,#123541,#207d83);color:white;padding:36px;border-radius:16px;margin-bottom:18px}.hero p{max-width:650px;color:#e6f3f3}.hidden{display:none!important}.actions{display:flex;gap:7px;flex-wrap:wrap}.service{border:1px solid var(--line);padding:14px;border-radius:10px;margin:10px 0}.public{max-width:1100px;margin:auto;padding:25px}.publichead{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.publicgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.publicgrid article{background:#fff;padding:20px;border:1px solid var(--line);border-radius:12px}.small{font-size:12px}.tabs{display:flex;gap:8px;margin-bottom:15px}@media(max-width:800px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.logo,.userbox{grid-column:1/-1}.main{padding:17px}}
+</style></head><body><div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL="https://thdfrpachdhwstgazgld.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_eXAmVNqhHYEYluUBafzSpg_UtYPX4KX";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const root=document.getElementById("root");
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const today=()=>new Date().toISOString().slice(0,10);
-let session=null,user=null,role=null,email="",pageName="home",authMode="signin",busy=false;
-let site={tag:"Medical care for divers, swimmers and offshore teams",desc:"Medical examinations, fitness checks and certificates for divers, swimmers and offshore teams in Alexandria, Egypt.",address:"Alexandria, Egypt",phone:"",email:"",services:[]};
-let news=[],partners=[],applications=[],appointments=[],certificates=[],assignments=[],profiles=[],customers=[],staffPrivate=[],staffPromotions=[],staffShifts=[],staffAttendance=[];
-let notice="",searchTerm="";
-const defaultServices=[
- {n:"Commercial diver medical",d:"Medical examination to assess fitness for professional diving work.",img:""},
- {n:"Recreational diver check",d:"Medical assessment for sport divers before a course or trip.",img:""},
- {n:"Offshore worker medical",d:"Health assessment for offshore and marine teams.",img:""},
- {n:"Swimmer fitness assessment",d:"Medical check for competitive and club swimmers.",img:""}
-];
-const navItems=[
- ["home","Home",["visitor","staff","manager","admin"]],
- ["about","About",["visitor","staff","manager","admin"]],
- ["services","Services",["visitor","staff","manager","admin"]],
- ["types","Certificate types",["visitor","staff","manager","admin"]],
- ["verify","Verify certificate",["visitor","staff","manager","admin"]],
- ["apply","Application",["visitor","staff"]],
- ["news","News",["visitor","staff","manager","admin"]],
- ["partners","Partners",["visitor","staff","manager","admin"]],
- ["applications","Applications",["manager","admin"]],
- ["appointments","Appointments",["manager","admin"]],
- ["certificates","Certificates",["manager","admin"]],
- ["dashboard","Dashboard",["staff","manager","admin"]],
+const SUPABASE_ANON_KEY="sb_publishable_eXAmVNqhHYEYluUBafzSpg_UtYPX4KX";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let currentUser=null,currentRole=null,active="dashboard",message="",site={},news=[],partners=[],services=[],certs=[],apps=[],appts=[],assignments=[],profiles=[],customers=[];
+const defaultSite={title:"Dashmedica",headline:"Medical care. Professional confidence.",description:"Medical assessments and certification services for divers, swimmers and offshore professionals.",phone:"",email:"",address:"Alexandria, Egypt"};
+const pages=[
+ ["dashboard","Dashboard",["admin","manager","staff"]],
+ ["website","Website editor",["admin"]],
+ ["services","Services",["admin","manager"]],
+ ["news","News",["admin","manager"]],
+ ["partners","Partners",["admin","manager"]],
+ ["applications","Applications",["admin","manager"]],
+ ["appointments","Appointments",["admin","manager"]],
+ ["certificates","Certificates",["admin","manager"]],
  ["customers","Customers",["admin","manager"]],
+ ["team","Staff & accounts",["admin"]],
  ["tasks","My tasks",["staff"]],
- ["reports","Reports",["manager","admin"]],
- ["team","Staff management",["admin"]],
- ["settings","Website settings",["admin"]]
+ ["reports","Reports",["admin","manager"]]
 ];
-const certTypes=[
- ["OGUK Oil and Gas UK Assessment","Medical fitness assessment for offshore oil and gas work."],
- ["Fitness for Work Assessment","Pre-employment and periodic fitness assessment."],
- ["C4 Medical Fitness Assessment","Medical fitness assessment following relevant maritime standards."],
- ["Shoulder Measurement Certificate","Certificate recording a worker's shoulder measurement."],
- ["Rope Access Medical Fitness Certificate (IRATA)","Medical fitness assessment for rope access technicians."],
- ["IMCA Diving Certificate","Medical examination certificate for divers."]
-];
-function can(p){const x=navItems.find(x=>x[0]===p);return !!x&&x[2].includes(role)}
-function setNotice(t,bad=false){notice=t;const el=$("global-notice");if(el){el.textContent=t;el.className="notice"+(bad?" danger":"")}}
-function page(){const h=location.hash.replace("#","");return can(h)?h:(role==="visitor"?"home":"dashboard")}
-function fmtDate(x){return x?esc(x):"—"}
-async function query(table,cols="*"){const r=await db.from(table).select(cols);if(r.error)throw r.error;return r.data||[]}
-async function loadContent(key,fallback){const r=await db.from("content").select("data").eq("key",key).maybeSingle();if(r.error)throw r.error;return r.data?.data??fallback}
-async function saveContent(key,data){const r=await db.from("content").upsert({key,data,updated_at:new Date().toISOString()},{onConflict:"key"});if(r.error)throw r.error}
-async function refreshData(){
- // Public content is readable without exposing private operational tables.
- const [siteData,newsData,partnerData]=await Promise.all([
-  loadContent("site",null),loadContent("news",[]),loadContent("partners",[])
- ]);
- if(siteData)site={...site,...siteData};
- news=newsData||[];partners=partnerData||[];
- applications=[];appointments=[];certificates=[];assignments=[];
- if(role==="admin"){
-  const [a,ap,c,t]=await Promise.all([query("applications"),query("appointments"),query("certificates"),query("assignments")]);
-  applications=a;appointments=ap;certificates=c;assignments=t;
-  profiles=await query("profiles","id,email,role,created_at");
-  const [sp,pr,sh,at]=await Promise.all([query("staff_private"),query("staff_promotions"),query("staff_shifts"),query("staff_attendance")]);
-  staffPrivate=sp;staffPromotions=pr;staffShifts=sh;staffAttendance=at;
- }else if(role==="manager"){
-  const [a,ap,c]=await Promise.all([query("applications"),query("appointments"),query("certificates")]);
-  applications=a;appointments=ap;certificates=c;
- }else if(role==="staff"){
-  assignments=await query("assignments");
- }else if(role==="visitor"){
-  // Visitors only need public content; applications are INSERT-only.
- }
- if(!site.services?.length)site.services=defaultServices.slice();
- // Customer records are derived from application records because no customers table exists yet.
- customers=applications.map(a=>({id:a.id,email:a.email,data:a.data||{},created_at:a.created_at}));
+const can=p=>pages.find(x=>x[0]===p)?.[2].includes(currentRole);
+const say=(s,bad=false)=>{message=s;let e=$("msg");if(e){e.textContent=s;e.className="alert"+(bad?" error":"")}};
+async function rows(table,cols="*"){let r=await sb.from(table).select(cols).order("created_at",{ascending:false}).limit(500);if(r.error)throw r.error;return r.data||[]}
+async function content(key,fallback){let r=await sb.from("content").select("data").eq("key",key).maybeSingle();if(r.error)throw r.error;return r.data?.data??fallback}
+async function saveContent(key,data){let r=await sb.from("content").upsert({key,data,updated_at:new Date().toISOString()},{onConflict:"key"});if(r.error)throw r.error}
+async function loadAll(){
+ const [s,n,p,a,ap,c,as]=await Promise.all([content("site",defaultSite),content("news",[]),content("partners",[]),rows("applications"),rows("appointments"),rows("certificates"),rows("assignments")]);
+ site={...defaultSite,...s};news=n||[];partners=p||[];apps=a;appts=ap;certs=c;assignments=as;
+ services=Array.isArray(site.services)?site.services:[];
+ if(currentRole==="admin"){profiles=await rows("profiles","id,email,role,created_at");customers=await rows("customers");}
 }
-async function loadUser(u){
- user=u;email=u.email||"";
- const r=await db.from("profiles").select("role").eq("id",u.id).maybeSingle();
- if(r.error)throw r.error;
- if(!r.data)throw new Error("Your account has no profile. Ask an administrator to create your profile.");
- role=r.data.role;
- if(!["admin","manager","staff","visitor"].includes(role))throw new Error("Your account role is not recognized.");
- await refreshData();
- location.hash=role==="visitor"?"home":"dashboard";
+async function start(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(session){currentUser=session.user;await loadProfile();await loadAll();render();}
+ else auth();
+ sb.auth.onAuthStateChange(async(ev,s)=>{if(ev==="SIGNED_OUT"){currentUser=null;currentRole=null;auth()}});
 }
-function field(label,id,type="text",value="",extra=""){return `<label>${esc(label)}<input id="${id}" type="${type}" value="${esc(value)}" ${extra}></label>`}
-function btn(label,fn,cls=""){return `<button class="${cls}" type="button" onclick="${fn}">${label}</button>`}
-function table(headers,rows,empty="No records found."){return `<div class="wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.join(""):`<tr><td colspan="${headers.length}" class="muted">${empty}</td></tr>`}</tbody></table></div>`}
-function authView(){
- const signup=authMode==="signup";
- root.innerHTML=`<div class="public-head"><a class="brand" href="#">DASH <i>MEDICA</i></a><div class="actions"><button onclick="authMode='signin';authView()">Sign in</button><button class="p" onclick="authMode='signup';authView()">Create account</button></div></div>
- <div class="login"><div class="hero"><span class="tag">MEDICAL SERVICES & CERTIFICATION</span><h1>Care. Confidence. Compliance.</h1><p>Medical assessments and certification support for divers, swimmers, offshore professionals and organizations.</p></div>
- <div class="auth-card"><div class="tabs"><button class="${!signup?"active":""}" onclick="authMode='signin';authView()">Sign in</button><button class="${signup?"active":""}" onclick="authMode='signup';authView()">Create account</button></div>
- <h2>${signup?"Create your account":"Welcome back"}</h2><p class="muted">${signup?"Create a Dashmedica visitor account.":"Sign in to continue to Dashmedica."}</p>
- <form onsubmit="event.preventDefault();${signup?"signup()":"login()"}">
- ${signup?field("Full name","auth-name","text","","required maxlength='120'"):""}
- ${field("Email","auth-email","email","","required autocomplete='email'")}
- ${field("Password","auth-password","password","","required minlength='8' autocomplete='"+(signup?"new-password":"current-password")+"'")}
- <button id="auth-submit" class="p" type="submit">${signup?"Create account":"Sign in"}</button></form>
- <p id="auth-feedback" class="auth-msg" role="status">${esc(notice)}</p>
- <button onclick="guest()">Continue as visitor</button></div></div><footer class="public-footer">© ${new Date().getFullYear()} Dashmedica</footer>`;
-}
-async function login(){
- const msg=$("auth-feedback"),b=$("auth-submit");b.disabled=true;b.textContent="Signing in…";
- const r=await db.auth.signInWithPassword({email:$("auth-email").value.trim(),password:$("auth-password").value});
- if(r.error){msg.textContent=r.error.message;b.disabled=false;b.textContent="Sign in";return}
- try{await loadUser(r.data.user);render()}catch(e){msg.textContent=e.message;b.disabled=false;b.textContent="Sign in"}
-}
-async function signup(){
- const msg=$("auth-feedback"),b=$("auth-submit"),name=$("auth-name").value.trim(),em=$("auth-email").value.trim().toLowerCase(),pw=$("auth-password").value;
- if(!name){msg.textContent="Enter your name.";return}
- b.disabled=true;b.textContent="Creating…";
- const r=await db.auth.signUp({email:em,password:pw,options:{data:{full_name:name}}});
- if(r.error){msg.textContent=r.error.message;b.disabled=false;b.textContent="Create account";return}
- if(r.data.session&&r.data.user){
-  // profiles schema supplied by the owner has id,email,role,created_at only.
-  const p=await db.from("profiles").upsert({id:r.data.user.id,email:em,role:"visitor"},{onConflict:"id"});
-  if(p.error){msg.textContent="Account created, but its visitor profile could not be saved: "+p.error.message;b.disabled=false;b.textContent="Create account";return}
-  try{await loadUser(r.data.user);render()}catch(e){msg.textContent=e.message}
- }else{msg.textContent="Account created. Check your email if confirmation is enabled, then sign in.";b.disabled=false;b.textContent="Create account"}
-}
-function guest(){role="visitor";email="Guest visitor";user=null;refreshData().then(render).catch(e=>{notice=e.message;render()})}
-async function logout(){await db.auth.signOut();session=null;user=null;role=null;email="";notice="";location.hash="";authView()}
-function shell(content){
- const links=navItems.filter(x=>can(x[0])).map(x=>`<a href="#${x[0]}" class="${pageName===x[0]?"on":""}">${x[1]}</a>`).join("");
- root.innerHTML=`<div class="app"><nav><div class="logo">Dash<i>medica</i></div>${links}<div class="who">Signed in as<br><b>${esc(email)}</b><br><span class="tag">${esc(role)}</span><button onclick="toggleTheme()">Toggle theme</button><button onclick="logout()">Sign out</button></div></nav><main>${notice?`<div id="global-notice" class="notice">${esc(notice)}</div>`:""}${content}<footer class="ft">Powered by Dashmedica<br>Made by Adam Ashraf Shaaban</footer></main></div>`;
-}
-function toggleTheme(){document.documentElement.dataset.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";localStorage.setItem("dm_theme",document.documentElement.dataset.theme)}
-function publicHome(){return `<section class="hero"><h1>${esc(site.tag)}</h1><p>${esc(site.desc)}</p><a class="btn" href="#services">Explore services</a><a class="btn" href="#apply">Apply now</a></section><h2>Our services</h2><div class="public-grid">${(site.services||[]).map(s=>`<article>${s.img?`<img class="preview" src="${esc(s.img)}">`:""}<h3>${esc(s.n)}</h3><p class="muted">${esc(s.d)}</p></article>`).join("")}</div><div class="card"><h3>Contact</h3><p>${esc(site.address)}</p><p>${esc(site.phone)} · ${esc(site.email)}</p></div>`}
-function view(p){
- if(!can(p))return `<div class="card"><h2>Access denied</h2></div>`;
- switch(p){
- case "home":return publicHome();
- case "about":return `<h1>About Dashmedica</h1><div class="card"><p>${esc(site.desc)}</p></div>`;
- case "services":return `<h1>Services</h1><div class="public-grid">${site.services.map(s=>`<article class="card"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p></article>`).join("")}</div>`;
- case "types":return `<h1>Certificate types</h1>${certTypes.map(c=>`<div class="card"><details><summary>${esc(c[0])}</summary><p class="muted">${esc(c[1])}</p></details></div>`).join("")}`;
- case "verify":return `<h1>Verify certificate</h1><div class="card"><div class="grid2">${field("Serial number","verify-serial")}${field("Birth date","verify-birth","date")}${field("Expiry date","verify-expiry","date")}</div><button class="p" onclick="verifyCert()">Verify</button><div id="verify-result"></div></div>`;
- case "apply":return applicationForm();
- case "news":return `<h1>News</h1><div class="public-grid">${news.map(n=>`<article><h3>${esc(n.t||n.title||"")}</h3><p>${esc(n.d||n.description||"")}</p></article>`).join("")||"<p class='muted'>No news published yet.</p>"}</div>`;
- case "partners":return `<h1>Partners</h1><div class="public-grid">${partners.map(n=>`<article class="card">${n.img?`<img class="preview" src="${esc(n.img)}">`:""}<b>${esc(n.n||n.name||"Partner")}</b></article>`).join("")||"<p class='muted'>No partners published yet.</p>"}</div>`;
- case "dashboard":return dashboard();
- case "applications":return applicationsView();
- case "appointments":return appointmentsView();
- case "certificates":return certificatesView();
- case "customers":return customersView();
- case "tasks":return tasksView();
- case "reports":return reportsView();
- case "team":return teamView();
- case "settings":return settingsView();
- default:return `<h1>${esc(p)}</h1>`;
- }
-}
-function applicationForm(){return `<h1>Application</h1><div class="card"><div class="grid2">${field("Full name","ap-name")}${field("Birth date","ap-birth","date")}${field("Address","ap-address")}${field("Phone","ap-phone","tel")}${field("Email","ap-email","email",email!=="Guest visitor"?email:"")}${field("Company","ap-company")}${field("Occupation","ap-job")}${field("Preferred appointment date","ap-date","date")}${field("Last medical assessment date","ap-last","date")}<label>Required assessment<select id="ap-kind">${certTypes.map(c=>`<option>${esc(c[0])}</option>`).join("")}</select></label></div><label><input id="ap-oguk" type="checkbox" class="inline"> Oil and Gas UK assessment</label><p><button class="p" onclick="sendApplication()">Submit application</button></p><p id="ap-msg" class="muted" role="status"></p></div>`}
-async function sendApplication(){
- const g=id=>$(id).value.trim(),data={name:g("ap-name"),birth:g("ap-birth"),address:g("ap-address"),phone:g("ap-phone"),email:g("ap-email"),company:g("ap-company"),job:g("ap-job"),appointment_date:g("ap-date"),last_assessment:g("ap-last"),assessment:g("ap-kind"),oguk:$("ap-oguk").checked,submitted_at:new Date().toISOString()};
- if(!data.name||!data.birth||!data.phone||!data.email){$("ap-msg").textContent="Please complete name, birth date, phone and email.";return}
- const r=await db.from("applications").insert({email:data.email,data});
- $("ap-msg").textContent=r.error?"Could not submit: "+r.error.message:"Application submitted successfully.";
- if(!r.error)notice="Your application has been received.";
-}
-function dashboard(){
- const cards=role==="admin"?[
- ["Applications",applications.length],["Appointments",appointments.length],["Certificates",certificates.length],["Staff accounts",profiles.filter(p=>p.role==="staff").length],["Open assignments",assignments.filter(a=>!a.done).length]
- ]:role==="manager"?[["Applications",applications.length],["Appointments",appointments.length],["Certificates",certificates.length]]:[["My assignments",assignments.filter(a=>a.email?.toLowerCase()===email.toLowerCase()).length],["Open tasks",assignments.filter(a=>a.email?.toLowerCase()===email.toLowerCase()&&!a.done).length]];
- return `<h1>Dashboard</h1><div class="stats">${cards.map(c=>`<div class="card"><b>${c[1]}</b><span>${c[0]}</span></div>`).join("")}</div><div class="card"><h3>Your access</h3><p>${role==="admin"?"Full administration":role==="manager"?"Read-only business overview":"Your personal work area"}</p></div>`;
-}
-function applicationsView(){return `<h1>Applications</h1><div class="card">${table(["Submitted","Applicant email","Application summary"],applications.map(a=>{const d=a.data||{};return `<tr><td>${fmtDate(a.created_at)}</td><td>${esc(a.email)}</td><td><details><summary>View permitted details</summary><p>Name: ${esc(d.name||"—")}</p><p>Assessment: ${esc(d.assessment||"—")}</p><p>Company: ${esc(d.company||"—")}</p><p>Preferred date: ${esc(d.appointment_date||"—")}</p></details></td></tr>`}))}</div>`}
-function appointmentsView(){return `<h1>Appointments</h1><div class="card">${table(["Email","Date","Time","Service"],appointments.map(a=>`<tr><td>${esc(a.email)}</td><td>${fmtDate(a.appt_date)}</td><td>${esc(a.appt_time)}</td><td>${esc(a.service)}</td></tr>`))}</div>`}
-function certificatesView(){
- const admin=role==="admin";
- return `<h1>Certificates</h1>${admin?`<div class="card"><h3>Issue certificate</h3><div class="grid2">${field("Holder name","c-name")}${field("Holder email","c-email","email")}${field("Certificate kind","c-kind")}${field("Certificate type","c-type")}${field("Birth date","c-birth","date")}${field("Issue date","c-issue","date",today())}${field("Expiry date","c-expiry","date")}${field("Serial (optional)","c-serial")}</div><button class="p" onclick="addCertificate()">Create certificate</button><p id="c-msg" class="muted"></p></div>`:""}<div class="card">${table(["Serial","Holder","Type","Issue date","Expiry","Status",...(admin?["Action"]:[])],certificates.map(c=>`<tr><td>${esc(c.serial)}</td><td>${esc(c.holder_name)}</td><td>${esc(c.cert_type||c.kind)}</td><td>${fmtDate(c.issue_date)}</td><td>${fmtDate(c.expiry_date)}</td><td><span class="tag">${c.expiry_date&&c.expiry_date<today()?"Expired":"Recorded"}</span></td>${admin?`<td><button class="d" onclick="deleteCertificate(${c.id})">Delete</button></td>`:""}</tr>`))}</div>`;
-}
-async function addCertificate(){
- const g=id=>$(id).value.trim();const serial=g("c-serial")||("DM-"+Date.now().toString().slice(-9));
- const row={serial,holder_name:g("c-name"),holder_email:g("c-email"),kind:g("c-kind"),cert_type:g("c-type"),birth_date:g("c-birth")||null,issue_date:g("c-issue")||today(),expiry_date:g("c-expiry")||null};
- if(!row.holder_name||!row.holder_email||!row.cert_type){$("c-msg").textContent="Holder name, email and certificate type are required.";return}
- const r=await db.from("certificates").insert(row);$("c-msg").textContent=r.error?r.error.message:"Certificate created.";
- if(!r.error){await refreshData();render()}
-}
-async function deleteCertificate(id){if(!confirm("Delete this certificate?"))return;const r=await db.from("certificates").delete().eq("id",id);if(r.error){alert(r.error.message);return}await refreshData();render()}
-function customersView(){return `<h1>Customers</h1><p class="muted">Customer list is currently derived from submitted applications because your supplied database schema has no separate customers table.</p><div class="card">${table(["Applicant","Email","Company","Assessment","Date"],customers.map(c=>{const d=c.data;return `<tr><td>${esc(d.name)}</td><td>${esc(c.email)}</td><td>${esc(d.company)}</td><td>${esc(d.assessment)}</td><td>${fmtDate(c.created_at)}</td></tr>`}))}</div>`}
-function tasksView(){const mine=assignments.filter(a=>(a.email||"").toLowerCase()===email.toLowerCase());return `<h1>My tasks</h1><div class="card">${mine.map(a=>`<div class="row"><div><b>${esc(a.title)}</b><br><span class="muted">Due ${fmtDate(a.due)}</span></div><span class="tag">${a.done?"Completed":"Open"}</span>${a.done?"":`<button class="p" onclick="completeTask(${a.id})">Mark complete</button>`}</div>`).join("")||"<p class='muted'>No assignments yet.</p>"}</div>`}
-async function completeTask(id){const r=await db.from("assignments").update({done:true}).eq("id",id);if(r.error){alert(r.error.message);return}await refreshData();render()}
-function reportsView(){return `<h1>Reports</h1><div class="stats"><div class="card"><b>${applications.length}</b><span>Applications</span></div><div class="card"><b>${appointments.length}</b><span>Appointments</span></div><div class="card"><b>${certificates.length}</b><span>Certificates</span></div></div>`}
-function teamView(){
- const staff=profiles.filter(p=>p.role==="staff");
- return `<h1>Staff management</h1><div class="notice">This screen manages existing staff profiles and staff records. Creating or deleting Supabase Auth accounts requires a secure Edge Function; it cannot safely be done with the browser publishable key.</div><div class="card"><h3>Staff accounts</h3>${table(["Email","Role","Created"],staff.map(p=>`<tr><td>${esc(p.email)}</td><td><span class="tag">${esc(p.role)}</span></td><td>${fmtDate(p.created_at)}</td></tr>`))}</div>
- <div class="card"><h3>Staff private details & salary</h3><div class="grid2"><label>Staff account<select id="staff-profile">${staff.map(p=>`<option value="${p.id}">${esc(p.email)}</option>`).join("")}</select></label>${field("Job title","staff-job")}${field("Salary (EGP)","staff-salary","number")}${field("Employment status","staff-status","text","active")}</div><button class="p" onclick="saveStaffPrivate()">Save staff details</button></div>
- <div class="card"><h3>Promotions</h3><div class="grid2"><label>Staff account<select id="promo-profile">${staff.map(p=>`<option value="${p.id}">${esc(p.email)}</option>`).join("")}</select></label>${field("Previous position","promo-old")}${field("New position","promo-new")}${field("Effective date","promo-date","date",today())}${field("Notes","promo-notes")}</div><button class="p" onclick="addPromotion()">Record promotion</button>${table(["Staff","Previous","New","Effective"],staffPromotions.map(p=>`<tr><td>${esc(profiles.find(x=>x.id===p.profile_id)?.email||p.profile_id)}</td><td>${esc(p.previous_position)}</td><td>${esc(p.new_position)}</td><td>${fmtDate(p.effective_date)}</td></tr>`))}</div>
- <div class="card"><h3>Shifts</h3><div class="grid2"><label>Staff account<select id="shift-profile">${staff.map(p=>`<option value="${p.id}">${esc(p.email)}</option>`).join("")}</select></label>${field("Date","shift-date","date",today())}${field("Start time","shift-start","time")}${field("End time","shift-end","time")}</div><button class="p" onclick="addShift()">Add shift</button>${table(["Staff","Date","Start","End"],staffShifts.map(s=>`<tr><td>${esc(profiles.find(x=>x.id===s.profile_id)?.email||s.profile_id)}</td><td>${fmtDate(s.shift_date)}</td><td>${esc(s.start_time)}</td><td>${esc(s.end_time)}</td></tr>`))}</div>
- <div class="card"><h3>Attendance</h3><div class="grid2"><label>Staff account<select id="att-profile">${staff.map(p=>`<option value="${p.id}">${esc(p.email)}</option>`).join("")}</select></label>${field("Date","att-date","date",today())}<label>Status<select id="att-status"><option>present</option><option>absent</option><option>late</option><option>leave</option></select></label>${field("Check in","att-in","time")}${field("Check out","att-out","time")}</div><button class="p" onclick="addAttendance()">Save attendance</button>${table(["Staff","Date","Status","Check in","Check out"],staffAttendance.map(a=>`<tr><td>${esc(profiles.find(x=>x.id===a.profile_id)?.email||a.profile_id)}</td><td>${fmtDate(a.attendance_date)}</td><td>${esc(a.status)}</td><td>${esc(a.check_in)}</td><td>${esc(a.check_out)}</td></tr>`))}</div>`;
-}
-async function saveStaffPrivate(){const row={profile_id:$("staff-profile").value,job_title:$("staff-job").value,salary:$("staff-salary").value?Number($("staff-salary").value):null,employment_status:$("staff-status").value,updated_at:new Date().toISOString()};const r=await db.from("staff_private").upsert(row,{onConflict:"profile_id"});if(r.error){alert(r.error.message);return}await refreshData();render()}
-async function addPromotion(){const row={profile_id:$("promo-profile").value,previous_position:$("promo-old").value,new_position:$("promo-new").value,effective_date:$("promo-date").value||today(),notes:$("promo-notes").value};const r=await db.from("staff_promotions").insert(row);if(r.error){alert(r.error.message);return}await refreshData();render()}
-async function addShift(){const row={profile_id:$("shift-profile").value,shift_date:$("shift-date").value,start_time:$("shift-start").value,end_time:$("shift-end").value};const r=await db.from("staff_shifts").insert(row);if(r.error){alert(r.error.message);return}await refreshData();render()}
-async function addAttendance(){const row={profile_id:$("att-profile").value,attendance_date:$("att-date").value||today(),status:$("att-status").value,check_in:$("att-in").value||null,check_out:$("att-out").value||null};const r=await db.from("staff_attendance").insert(row);if(r.error){alert(r.error.message);return}await refreshData();render()}
-function settingsView(){return `<h1>Website settings</h1><div class="card"><h3>Public website content</h3><div class="grid2">${field("Homepage headline","site-tag","text",site.tag)}${field("Contact phone","site-phone","text",site.phone)}${field("Contact email","site-email","email",site.email)}${field("Address","site-address","text",site.address)}</div><label>Description<textarea id="site-desc">${esc(site.desc)}</textarea></label><h3>Services</h3><div id="services-editor">${site.services.map((s,i)=>`<div class="service"><div class="grid2">${field("Service name","svc-name-"+i,"text",s.n)}${field("Description","svc-desc-"+i,"text",s.d)}</div><button class="d" onclick="removeService(${i})">Remove service</button></div>`).join("")}</div><button onclick="addService()">Add service</button> <button class="p" onclick="saveSiteSettings()">Save website changes</button></div>
- <div class="card"><h3>News management</h3><div class="grid2">${field("News title","news-title")}${field("Description","news-desc")}</div><button class="p" onclick="addNewsItem()">Publish news</button>${news.map((n,i)=>`<div class="row"><div><b>${esc(n.t||n.title)}</b><br><span class="muted">${esc(n.d||n.description)}</span></div><button class="d" onclick="deleteNews(${i})">Delete</button></div>`).join("")}</div>
- <div class="card"><h3>Partners management</h3>${field("Partner name","partner-name")}<button class="p" onclick="addPartnerItem()">Add partner</button>${partners.map((p,i)=>`<div class="row"><b>${esc(p.n||p.name)}</b><button class="d" onclick="deletePartner(${i})">Delete</button></div>`).join("")}</div>`}
-function removeService(i){site.services.splice(i,1);render()}
-function addService(){site.services.push({n:"New service",d:"",img:""});render()}
-async function saveSiteSettings(){site.tag=$("site-tag").value;site.desc=$("site-desc").value;site.phone=$("site-phone").value;site.email=$("site-email").value;site.address=$("site-address").value;site.services=site.services.map((s,i)=>({n:$("svc-name-"+i)?.value||s.n,d:$("svc-desc-"+i)?.value||s.d,img:s.img||""}));try{await saveContent("site",site);notice="Website settings saved to Supabase.";await refreshData();render()}catch(e){alert(e.message)}}
-async function addNewsItem(){const t=$("news-title").value.trim();if(!t)return;news.unshift({t,d:$("news-desc").value.trim(),created_at:new Date().toISOString()});try{await saveContent("news",news);await refreshData();render()}catch(e){alert(e.message)}}
-async function deleteNews(i){if(!confirm("Delete this news item?"))return;news.splice(i,1);try{await saveContent("news",news);await refreshData();render()}catch(e){alert(e.message)}}
-async function addPartnerItem(){const n=$("partner-name").value.trim();if(!n)return;partners.push({n});try{await saveContent("partners",partners);await refreshData();render()}catch(e){alert(e.message)}}
-async function deletePartner(i){if(!confirm("Delete this partner?"))return;partners.splice(i,1);try{await saveContent("partners",partners);await refreshData();render()}catch(e){alert(e.message)}}
-async function verifyCert(){const s=$("verify-serial").value.trim(),b=$("verify-birth").value,e=$("verify-expiry").value,out=$("verify-result");if(!s){out.textContent="Enter a serial number.";return}const r=await db.from("certificates").select("serial,holder_name,cert_type,kind,expiry_date").eq("serial",s).eq("birth_date",b).eq("expiry_date",e).maybeSingle();if(r.error){out.textContent=r.error.message;return}if(!r.data){out.textContent="No matching certificate found.";return}out.innerHTML=`<div class="notice"><b>${esc(r.data.holder_name)}</b><br>${esc(r.data.cert_type||r.data.kind)}<br>Expiry: ${esc(r.data.expiry_date)}<br>Status: ${r.data.expiry_date>=today()?"Valid":"Expired"}</div>`}
-async function render(){
- if(!role){authView();return}
- pageName=page();
- try{await refreshData()}catch(e){notice="Some data could not be loaded: "+e.message}
- shell(`<h1>${esc(navItems.find(x=>x[0]===pageName)?.[1]||"Dashmedica")}</h1>${view(pageName)}`);
-}
-window.addEventListener("hashchange",()=>{if(role)render()});
-const savedTheme=localStorage.getItem("dm_theme");if(savedTheme)document.documentElement.dataset.theme=savedTheme;
-(async function init(){
- const r=await db.auth.getSession();
- if(r.data?.session){session=r.data.session;try{await loadUser(session.user)}catch(e){notice=e.message;role=null}}
- authView();
- db.auth.onAuthStateChange((event,s)=>{if(event==="SIGNED_OUT"){role=null;user=null;email="";authView()}});
-})();
-</script>
-</body>
-</html>
+async function loadProfile(){let r=await sb.from("profiles").select("role").eq("id",currentUser.id).maybeSingle();if(r.error)throw r.error;if(!r.data)throw Error("No profile exists for this account. Run the setup SQL and assign your role.");currentRole=r.data.role;}
+function auth(){document.body.innerHTML=`<div id="app"><div class="auth"><div class="hero"><div class="logo">DASH<span>MEDICA</span></div><h1>Medical services management</h1><p>Sign in to access your Dashmedica workspace.</p></div><div class="card"><div class="tabs"><button onclick="authTab('in')">Sign in</button><button onclick="authTab('up')">Create visitor account</button></div><div id="authform"></div><div id="authmsg" class="muted"></div></div></div></div>`;authTab("in")}
+function authTab(t){$("authform").innerHTML=`${t==="up"?`<label>Full name<input id="aname"></label>`:""}<label>Email<input id="aemail" type="email"></label><label>Password<input id="apass" type="password"></label><button class="primary" onclick="${t==="up"?"signup()":"login()"}">${t==="up"?"Create account":"Sign in"}</button>`}
+async function login(){let r=await sb.auth.signInWithPassword({email:$("aemail").value.trim(),password:$("apass").value});if(r.error){$("authmsg").textContent=r.error.message;return}currentUser=r.data.user;try{await loadProfile();await loadAll();render()}catch(e){$("authmsg").textContent=e.message}}
+async function signup(){let r=await sb.auth.signUp({email:$("aemail").value.trim(),password:$("apass").value,options:{data:{full_name:$("aname").value.trim()}}});if(r.error){$("authmsg").textContent=r.error.message;return}if(r.data.session){currentUser=r.data.user;await sb.from("profiles").upsert({id:currentUser.id,email:currentUser.email,role:"visitor"});await loadProfile();await loadAll();render()}else $("authmsg").textContent="Account created. Confirm your email if required, then sign in."}
+async function logout(){await sb.auth.signOut()}
+function shell(body){let links=pages.filter(p=>p[2].includes(currentRole)).map(p=>`<button class="nav ${active===p[0]?"active":""}" onclick="go('${p[0]}')">${p[1]}</button>`).join("");$("app").innerHTML=`<div class="layout"><aside class="side"><div class="logo">DASH<span>MEDICA</span></div>${links}<div class="userbox"><b>${esc(currentUser.email)}</b><br><span class="pill">${esc(currentRole)}</span><p><button onclick="logout()">Sign out</button></p></div></aside><main class="main"><div class="top"><div><h1>${esc(pages.find(p=>p[0]===active)?.[1]||"Dashmedica")}</h1><span class="muted">Central management workspace</span></div><button onclick="refresh()">Refresh data</button></div>${message?`<div id="msg" class="alert">${esc(message)}</div>`:""}${body}</main></div>`}
+function go(p){if(!can(p))return;active=p;message="";render()}
+async function refresh(){try{await loadAll();render()}catch(e){say(e.message,true)}}
+function stat(label,num){return `<div class="card stat"><b>${num}</b><span class="muted">${label}</span></div>`}
+function table(head,body){return `<div class="tablewrap"><table><thead><tr>${head.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${body||`<tr><td colspan="${head.length}" class="muted">No records yet</td></tr>`}</tbody></table></div>`}
+function field(label,id,val="",type="text"){return `<label>${label}<input id="${id}" type="${type}" value="${esc(val)}"></label>`}
+function dashboard(){let c=currentRole==="admin"?[["Applications",apps.length],["Appointments",appts.length],["Certificates",certs.length],["Staff accounts",profiles.filter(x=>x.role==="staff").length],["Customers",customers.length]]:currentRole==="manager"?[["Applications",apps.length],["Appointments",appts.length],["Certificates",certs.length]]:[["My tasks",assignments.filter(x=>x.email===currentUser.email).length]];return `<div class="hero"><h2>Welcome to Dashmedica</h2><p>${currentRole==="admin"?"Administrator access: manage website content, records, staff and operations.":currentRole==="manager"?"Manager access: review operational information. Editing and staff-private controls are restricted.":"Your personal staff workspace."}</p></div><div class="stats">${c.map(x=>stat(x[0],x[1])).join("")}</div><div class="card"><h2>Quick access</h2><div class="actions">${pages.filter(p=>p[2].includes(currentRole)).map(p=>`<button onclick="go('${p[0]}')">${p[1]}</button>`).join("")}</div></div>`}
+function websiteEditor(){return `<div class="card"><h2>Homepage and contact details</h2><div class="grid">${field("Website name","st-title",site.title)}${field("Homepage headline","st-head",site.headline)}${field("Phone","st-phone",site.phone)}${field("Email","st-email",site.email)}${field("Address","st-address",site.address)}</div><label>Website description<textarea id="st-desc">${esc(site.description)}</textarea></label><button class="primary" onclick="saveWebsite()">Save all website settings</button></div>`}
+async function saveWebsite(){site={...site,title:$("st-title").value,headline:$("st-head").value,phone:$("st-phone").value,email:$("st-email").value,address:$("st-address").value,description:$("st-desc").value,services};await saveContent("site",site);say("Website settings saved for all visitors.");render()}
+function serviceEditor(){return `<div class="card"><h2>Manage services</h2><div class="grid">${field("Service name","sv-name")}${field("Short description","sv-desc")}</div><button class="primary" onclick="addService()">Add service</button>${services.map((s,i)=>`<div class="service"><b>${esc(s.name)}</b><p>${esc(s.description)}</p><div class="actions"><button onclick="editService(${i})">Edit</button><button class="danger" onclick="removeService(${i})">Delete</button></div></div>`).join("")}<button class="primary" onclick="persistServices()">Publish service changes</button></div>`}
+async function addService(){services.push({name:$("sv-name").value,description:$("sv-desc").value});await persistServices()}
+async function editService(i){let n=prompt("Service name",services[i].name);if(n===null)return;let d=prompt("Description",services[i].description);if(d===null)return;services[i]={name:n,description:d};await persistServices()}
+async function removeService(i){if(!confirm("Remove this service?"))return;services.splice(i,1);await persistServices()}
+async function persistServices(){site.services=services;await saveContent("site",site);say("Services saved and published.");render()}
+function newsEditor(){return `<div class="card"><h2>Publish news</h2><div class="grid">${field("Headline","nw-title")}${field("Date","nw-date",new Date().toISOString().slice(0,10),"date")}</div><label>Article text<textarea id="nw-body"></textarea></label><button class="primary" onclick="addNews()">Publish article</button></div><div class="card"><h2>Published news</h2>${news.map((n,i)=>`<div class="service"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><div class="actions"><button onclick="editNews(${i})">Edit</button><button class="danger" onclick="deleteNews(${i})">Delete</button></div></div>`).join("")||"No news published."}</div>`}
+async function addNews(){news.unshift({title:$("nw-title").value,body:$("nw-body").value,date:$("nw-date").value});await saveContent("news",news);say("News published.");render()}
+async function editNews(i){let t=prompt("Headline",news[i].title);if(t===null)return;let b=prompt("Article text",news[i].body);if(b===null)return;news[i]={...news[i],title:t,body:b};await saveContent("news",news);render()}
+async function deleteNews(i){if(!confirm("Delete article?"))return;news.splice(i,1);await saveContent("news",news);render()}
+function partnersEditor(){return `<div class="card"><h2>Add partner</h2>${field("Partner / organization name","pt-name")}<button class="primary" onclick="addPartner()">Add partner</button><h2 style="margin-top:20px">Partners</h2>${partners.map((p,i)=>`<div class="service"><b>${esc(p.name)}</b><div class="actions"><button onclick="editPartner(${i})">Edit</button><button class="danger" onclick="deletePartner(${i})">Delete</button></div></div>`).join("")||"No partners added."}</div>`}
+async function addPartner(){partners.push({name:$("pt-name").value});await saveContent("partners",partners);render()}
+async function editPartner(i){let n=prompt("Partner name",partners[i].name);if(n===null)return;partners[i].name=n;await saveContent("partners",partners);render()}
+async function deletePartner(i){if(!confirm("Remove partner?"))return;partners.splice(i,1);await saveContent("partners",partners);render()}
+function applicationsView(){return `<div class="card"><h2>Applications (read-only for manager)</h2>${table(["Submitted","Applicant","Assessment","Company","Preferred date"],apps.map(a=>{let d=a.data||{};return `<tr><td>${esc(a.created_at||"")}</td><td>${esc(currentRole==="admin"?(d.name||a.email): (d.name||"Applicant"))}</td><td>${esc(d.assessment||d.need||"")}</td><td>${esc(d.company||"")}</td><td>${esc(d.appointment_date||"")}</td></tr>`}).join(""))}</div>`}
+function appointmentsView(){return `<div class="card"><h2>Appointments</h2>${table(["Date","Time","Service","Email"],appts.map(a=>`<tr><td>${esc(a.appt_date)}</td><td>${esc(a.appt_time)}</td><td>${esc(a.service)}</td><td>${esc(a.email)}</td></tr>`).join(""))}</div>`}
+function certView(){return `<div class="card"><h2>Certificates</h2>${currentRole==="admin"?`<div class="grid">${field("Holder name","ch-name")}${field("Holder email","ch-email")}${field("Certificate type","ch-type")}${field("Birth date","ch-birth","","date")}${field("Issue date","ch-issue",new Date().toISOString().slice(0,10),"date")}${field("Expiry date","ch-expiry","","date")}</div><button class="primary" onclick="issueCert()">Issue certificate</button>`:""}${table(["Serial","Holder","Type","Issue","Expiry"],certs.map(c=>`<tr><td>${esc(c.serial)}</td><td>${esc(c.holder_name)}</td><td>${esc(c.cert_type||c.kind)}</td><td>${esc(c.issue_date)}</td><td>${esc(c.expiry_date)}</td></tr>`).join(""))}</div>`}
+async function issueCert(){let serial="DM-"+Date.now().toString(36).toUpperCase();let r=await sb.from("certificates").insert({serial,holder_name:$("ch-name").value,holder_email:$("ch-email").value,kind:$("ch-type").value,cert_type:$("ch-type").value,birth_date:$("ch-birth").value||null,issue_date:$("ch-issue").value,expiry_date:$("ch-expiry").value||null});if(r.error){say(r.error.message,true);return}await refresh()}
+function customersView(){return `<div class="card"><h2>Customer records</h2><p class="muted">Customer records are separate from applications. Add a customer below.</p><div class="grid">${field("Full name","cu-name")}${field("Email","cu-email")}${field("Phone","cu-phone")}${field("Organization","cu-org")}</div><button class="primary" onclick="addCustomer()">Add customer</button>${table(["Name","Email","Phone","Organization",""],customers.map(c=>`<tr><td>${esc(c.full_name)}</td><td>${esc(c.email)}</td><td>${esc(c.phone)}</td><td>${esc(c.organization)}</td><td><button class="danger" onclick="deleteCustomer(${c.id})">Delete</button></td></tr>`).join(""))}</div>`}
+async function addCustomer(){let r=await sb.from("customers").insert({full_name:$("cu-name").value,email:$("cu-email").value,phone:$("cu-phone").value,organization:$("cu-org").value});if(r.error){say(r.error.message,true);return}await refresh()}
+async function deleteCustomer(id){if(!confirm("Delete customer record?"))return;let r=await sb.from("customers").delete().eq("id",id);if(r.error){say(r.error.message,true);return}await refresh()}
+function teamView(){let staff=profiles.filter(p=>p.role==="staff");return `<div class="card"><h2>Accounts and role permissions</h2><p class="muted">New accounts sign up as visitors. Admin can promote an existing account to manager or staff. Never share admin credentials.</p>${table(["Email","Current role","Change role"],profiles.map(p=>`<tr><td>${esc(p.email)}</td><td><span class="pill">${esc(p.role)}</span></td><td><select id="role-${p.id}"><option ${p.role==="visitor"?"selected":""}>visitor</option><option ${p.role==="staff"?"selected":""}>staff</option><option ${p.role==="manager"?"selected":""}>manager</option><option ${p.role==="admin"?"selected":""}>admin</option></select><button onclick="changeRole('${p.id}')">Save</button></td></tr>`).join(""))}</div><div class="card"><h2>Staff work assignments</h2>${field("Staff email","as-email")}${field("Task title","as-title")}${field("Due date","as-due","","date")}<button class="primary" onclick="assignTask()">Assign task</button></div>`}
+async function changeRole(id){let v=$("role-"+id).value;if(id===currentUser.id&&v!=="admin"){alert("You cannot remove your own admin access here.");return}if(!confirm("Change this account's role to "+v+"?"))return;let r=await sb.from("profiles").update({role:v}).eq("id",id);if(r.error){say(r.error.message,true);return}await refresh()}
+async function assignTask(){let r=await sb.from("assignments").insert({email:$("as-email").value.trim(),title:$("as-title").value.trim(),due:$("as-due").value||null,done:false});if(r.error){say(r.error.message,true);return}say("Task assigned.");}
+function tasksView(){let mine=assignments.filter(a=>(a.email||"").toLowerCase()===currentUser.email.toLowerCase());return `<div class="card"><h2>My assignments</h2>${mine.map(a=>`<div class="service"><b>${esc(a.title)}</b><p>Due: ${esc(a.due||"Not set")} · ${a.done?"Completed":"Open"}</p>${a.done?"":`<button class="primary" onclick="finishTask(${a.id})">Mark complete</button>`}</div>`).join("")||"No assignments."}</div>`}
+async function finishTask(id){let r=await sb.from("assignments").update({done:true}).eq("id",id);if(r.error){say(r.error.message,true);return}await refresh()}
+function reportsView(){return `<div class="stats">${stat("Applications",apps.length)}${stat("Appointments",appts.length)}${stat("Certificates",certs.length)}${currentRole==="admin"?stat("Customers",customers.length):""}</div><div class="card"><h2>Operational summary</h2><p>These figures reflect records currently stored in Supabase.</p></div>`}
+function render(){if(!currentUser){auth();return}let body=active==="dashboard"?dashboard():active==="website"?websiteEditor():active==="services"?serviceEditor():active==="news"?newsEditor():active==="partners"?partnersEditor():active==="applications"?applicationsView():active==="appointments"?appointmentsView():active==="certificates"?certView():active==="customers"?customersView():active==="team"?teamView():active==="tasks"?tasksView():reportsView();shell(body)}
+start().catch(e=>{document.getElementById("app").innerHTML=`<div class="auth"><div class="card"><h2>Dashmedica setup issue</h2><p>${esc(e.message)}</p><p>Check that your profile exists and the setup SQL has been run.</p><button onclick="logout()">Sign out</button></div></div>`});
+</script></body></html>
